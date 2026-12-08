@@ -6,10 +6,12 @@ from src.models import Parameters
 def test_load_data():
     parameters = Parameters()
     manager = Manager(parameters)
+    manager.load_additional_data()
     assert isinstance(manager.apartments, dict)
     assert isinstance(manager.tenants, dict)
     assert isinstance(manager.transfers, list)
     assert isinstance(manager.bills, list)
+    assert isinstance(manager.apartment_events, list)
 
     for apartment_key, apartment in manager.apartments.items():
         assert isinstance(apartment, Apartment)

@@ -1,3 +1,5 @@
+import pytest
+
 from src.models import Bill, Parameters, TenantBlacklistEntry, TenantSettlement, ApartmentSettlement, Transfer
 from src.manager import Manager
 
@@ -145,3 +147,10 @@ def test_transfer_valid_with_tenant_agreement():
     is_valid = manager.check_transfers_tenant()
     assert is_valid == False
 
+def test_apartment_events_report():
+    manager = Manager(Parameters())
+    manager.load_additional_data()
+    assert isinstance(manager.generate_apartment_events_report("apart-polanka"), list)
+
+    with pytest.raises(ValueError):
+        manager.generate_apartment_events_report("fake-apartment")

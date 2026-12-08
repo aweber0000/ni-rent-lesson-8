@@ -1,7 +1,7 @@
 import pytest
 
 from pydantic import ValidationError
-from src.models import Apartment, Tenant
+from src.models import Apartment, ApartmentEvent, Tenant
 
 
 def test_apartment_fields():
@@ -84,3 +84,18 @@ def test_tenant_from_dict():
     with pytest.raises(ValidationError):
         data['rent_pln'] = "1500PLN" # Invalid field
         wrong_tenant = Tenant(**data)
+
+def test_apartment_event_from_dict():
+    data = {
+        "apartment": "apart-polanka",
+        "date": "2024-06-20",
+        "description": "Konieczność sprawdzenia instalacji elektrycznej"
+    }
+    event = ApartmentEvent(**data)
+    assert event.apartment == data["apartment"]
+    assert event.date == data["date"]
+    assert event.description == data["description"]
+
+    with pytest.raises(ValidationError):
+        data['description'] = 1234 # Invalid field
+        wrong_event = ApartmentEvent(**data)

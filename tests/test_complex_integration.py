@@ -88,6 +88,10 @@ def test_settlement_creation():
     assert apartment_settlement.year == 2024
     assert apartment_settlement.total_due_pln == 0.0
 
+    # Invalid month
+    with pytest.raises(ValueError):
+        apartment_settlement = manager.get_settlement('apart-polanka', 2025, 13)
+
 def test_tenants_settlements_creation():
     manager = Manager(Parameters())
     
@@ -120,3 +124,15 @@ def test_tenants_settlements_creation():
     tenants_settlements = manager.create_tenants_settlements(apartment_settlement)
     assert isinstance(tenants_settlements, list)
     assert len(tenants_settlements) == 0
+
+    # Invalid month
+    with pytest.raises(ValueError):
+        apartment_settlement = manager.get_settlement('apart-polanka', 2025, 1)
+        apartment_settlement.month = 13
+        tenants_settlements = manager.create_tenants_settlements(apartment_settlement)
+
+    # Unknown apartment
+    apartment_settlement = manager.get_settlement('apart-polanka', 2025, 1)
+    apartment_settlement.apartment = "fake-apartment"
+    tenants_settlements = manager.create_tenants_settlements(apartment_settlement)
+    assert tenants_settlements is None
